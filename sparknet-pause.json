@@ -1,0 +1,96 @@
+{
+  "_note": "SparkNet units and containers that were enabled or running before the 2026-11-21 pause, plus the overlay-only Master Gitea forge added on 2026-11-28. bin/sparknet re-enables and starts this set; bin/sparknet pause stops and disables it.",
+  "hosts": {
+    "agx32": {
+      "system_units": [
+        "sparknet-file-share.service",
+        "sparknet-git-daemon.service",
+        "sparknet-master-firewall.service",
+        "sparknet-master-gitea.service",
+        "sparknet-master-ledger.service",
+        "sparknet-master-parity.service",
+        "sparknet-master-signer.service",
+        "sparknet-master-vector.service",
+        "sparknet-master-wireguard-anchor.service",
+        "sparknet-nat-status.service",
+        "sparknet-node-0003-wg.service",
+        "sparknet-opencode-engine@master.service",
+        "sparknet-peer-intake.service",
+        "sparknet-resource-directory.service",
+        "sparknet-rfi-responder.service",
+        "sparknet-share-serve.service",
+        "sparknet-uplift-intake.service",
+        "sparknet-master-piper-worker.service",
+        "sparknet-master-voice-bridge.service"
+      ],
+      "user_units": [
+        "sparknet-admin-proxy.service",
+        "sparknet-agent@cyber.service",
+        "sparknet-agent@engineering.service",
+        "sparknet-auth-gateway.service",
+        "sparknet-checkpoint-anchor.timer",
+        "sparknet-console@peer.service",
+        "sparknet-exec-daemon@peer.service",
+        "sparknet-inventory.timer",
+        "sparknet-liveness-monitor.service",
+        "sparknet-telemetry-push.timer",
+        "sparknet-uplift-sync.timer",
+        "sparknet-vault-health.timer"
+      ],
+      "containers": [
+        "sparknet-nats",
+        "sparknet-qdrant",
+        "sparknet-memory",
+        "sparknet-memory-gateway",
+        "sparknet-memory-router",
+        "sparknet-model-router",
+        "sparknet-lldap",
+        "sparknet-dex",
+        "sparknet-oauth2-proxy",
+        "sparknet-admin-webui",
+        "sparknet-master-sso-nginx",
+        "sparknet-master-gitea",
+        "sparknet-control",
+        "sparknet-vllm",
+        "sparknet-vllm-embed"
+      ]
+    },
+    "agx64": {
+      "system_units": [
+        "sparknet-admin-agent.service",
+        "sparknet-dispatch-bridge.service",
+        "sparknet-firewall.service",
+        "sparknet-guard-daemon.service",
+        "sparknet-master-firewall.service",
+        "sparknet-node-0003-wg.service",
+        "sparknet-opencode-engine@peer.service",
+        "sparknet-orchestrator.service",
+        "sparknet-share-serve.service",
+        "sparknet-vault-provisioner.service",
+        "sparknet-wg-observer.timer",
+        "sparknet-wireguard-anchor.service",
+        "sparknet-peer-piper-worker.service",
+        "sparknet-peer-voice-bridge.service"
+      ],
+      "user_units": [
+        "sparknet-auth-gateway.service",
+        "sparknet-console@master.service"
+      ],
+      "containers": [
+        "sparknet-nats",
+        "sparknet-qdrant",
+        "sparknet-memory",
+        "sparknet-memory-gateway",
+        "sparknet-memory-router",
+        "sparknet-model-router",
+        "sparknet-agent",
+        "sparknet-oauth2-proxy",
+        "sparknet-webui",
+        "sparknet-webui-proxy",
+        "sparknet-admin-nginx",
+        "sparknet-vllm",
+        "sparknet-vllm-embed"
+      ]
+    }
+  }
+}

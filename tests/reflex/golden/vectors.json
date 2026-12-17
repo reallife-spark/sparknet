@@ -1,0 +1,128 @@
+{
+  "description": "Golden vectors for contracts/reflex-schema.json and shared/sparknet-reflex.py. Regenerate only for an intentional contract change.",
+  "cache_keys": [
+    {
+      "name": "fabric-rag-relevance",
+      "question_class": "rag.relevance",
+      "state": "alpha",
+      "questions": {
+        "q": {
+          "type": "noul",
+          "instructions": "relevant?"
+        }
+      },
+      "model": "local",
+      "policy_version": "policy-1",
+      "node_id": "node-a",
+      "request_id": "req-1",
+      "expected": "3a3ac2d54eb7966e0f40ca9f83b4d051332d6a5591cb092239ea83669a9b4727"
+    },
+    {
+      "name": "fabric-rag-relevance-beta",
+      "question_class": "rag.relevance",
+      "state": "beta",
+      "questions": {
+        "q": {
+          "type": "noul",
+          "instructions": "relevant?"
+        }
+      },
+      "model": "local",
+      "policy_version": "policy-1",
+      "node_id": "node-a",
+      "request_id": "req-1",
+      "expected": "b7a77b3593623948dc8bee961d0c6bb6b875a4f8589ea194e1162d4915f61b82"
+    },
+    {
+      "name": "intent-route",
+      "question_class": "intent.route",
+      "state": "classify this",
+      "questions": {
+        "route": {
+          "type": "choice",
+          "instructions": "pick",
+          "criteria": {
+            "a": "x",
+            "b": "y"
+          }
+        }
+      },
+      "model": "local",
+      "policy_version": "policy-1",
+      "node_id": "node-a",
+      "request_id": "req-1",
+      "expected": "89d24b1a021e831afa32a9570e1a23e0a470cd1f1d30c227362cafef1b135c31"
+    },
+    {
+      "name": "tool-risk",
+      "question_class": "tool.risk",
+      "state": "rm -rf /",
+      "questions": {
+        "risk": {
+          "type": "score",
+          "instructions": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "model": "local",
+      "policy_version": "policy-1",
+      "node_id": "node-a",
+      "request_id": "req-1",
+      "expected": "41a7f18bed57372cbf4f2bb85e11e10e28c95425e3277eddef8af56c87d599c7"
+    }
+  ],
+  "noul": [
+    {
+      "p": 0.0,
+      "abstain": false
+    },
+    {
+      "p": 0.1,
+      "abstain": false
+    },
+    {
+      "p": 0.5,
+      "abstain": true
+    },
+    {
+      "p": 0.55,
+      "abstain": true
+    },
+    {
+      "p": 0.7,
+      "abstain": false
+    },
+    {
+      "p": 0.9,
+      "abstain": false
+    },
+    {
+      "p": 1.0,
+      "abstain": false
+    }
+  ],
+  "choice": [
+    {
+      "confidence": 0.9,
+      "top_p": 0.9,
+      "second_p": 0.1,
+      "abstain": false
+    },
+    {
+      "confidence": 0.5,
+      "top_p": 0.9,
+      "second_p": 0.1,
+      "abstain": true
+    },
+    {
+      "confidence": 0.9,
+      "top_p": 0.51,
+      "second_p": 0.49,
+      "abstain": true
+    }
+  ]
+}

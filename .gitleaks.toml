@@ -1,0 +1,15 @@
+title = "sparknet public snapshot"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[rules.allowlist]
+description = "Known false positives in the port catalog, registry schema and ABAC tests"
+paths = [
+  '''^contracts/ports\.json$''',
+  '''^shared/sparknet-registry-schema\.py$''',
+  '''^tests/test_abac\.py$''',
+]

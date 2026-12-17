@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SparkNet peer repo provenance registry",
+  "type": "object",
+  "required": ["schema_version", "contract", "repos"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "contract": {"const": "peer-repo-registry"},
+    "description": {"type": "string"},
+    "repos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name","owner","role","peer_node","peer_local_path","canonical_remote","mirror_policy","spine_tier","issue_tracking","status"],
+        "properties": {
+          "name": {"type": "string"},
+          "owner": {"type": "string"},
+          "role": {"type": "string"},
+          "peer_node": {"type": "string"},
+          "peer_local_path": {"type": "string"},
+          "canonical_remote": {"type": "string"},
+          "mirror_remote": {"type": ["string","null"]},
+          "mirror_policy": {"enum": ["github-mirror","none"]},
+          "spine_tier": {"enum": ["full","minimal"]},
+          "issue_tracking": {"const": "master-gitea-canonical"},
+          "created_at": {"type": "string"},
+          "status": {"enum": ["registered","deferred","unavailable"]}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

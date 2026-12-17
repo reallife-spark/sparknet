@@ -1,0 +1,16 @@
+[submodule "gospark"]
+	path = gospark
+	url = ../gospark.git
+	branch = main
+[submodule "peer-node"]
+	path = peer-node
+	url = ../sparknet-peer.git
+	branch = main
+[submodule "master-node"]
+	path = master-node
+	url = ../sparknet-master.git
+	branch = main
+[submodule "goagx"]
+	path = goagx
+	url = ../goagx.git
+	branch = main
